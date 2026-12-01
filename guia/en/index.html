@@ -1,25 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>popguia — popups that guide, installed by your AI agent</title>
 <meta name="description" content="Open source (MIT) smart popups and journeys that Claude Code, Codex or Cursor installs and configures on your site. Research and plan.">
-<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-/guia/">
-<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-/guia/en/">
-<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-/guia/es/">
+<link rel="alternate" hreflang="pt-BR" href="https://linnoff88-dev.github.io/arckhe-popguia/guia/">
+<link rel="alternate" hreflang="en" href="https://linnoff88-dev.github.io/arckhe-popguia/guia/en/">
+<link rel="alternate" hreflang="es" href="https://linnoff88-dev.github.io/arckhe-popguia/guia/es/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730;
-    --txt:#e9e9ee; --mut:#9a9aa6; --amb:#E2A23B; --amb2:#f0c070; --sky:#38bdf8; --pro:#cbd5e1;
+    --bg:#0a0a14; --bg2:#14141f; --card:#1a1a2e; --line:#26263a;
+    --txt:#e8e6e0; --mut:#9a97a8; --amb:#6C67BD; --amb2:#aa85b1; --sky:#697B93; --pro:#cbd5e1;
     color-scheme:dark;
   }
   body.light{
-    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea;
-    --txt:#1a1a22; --mut:#5b5b68; --amb:#b9791d; --amb2:#a16207; --sky:#0369a1; --pro:#b45309;
+    --bg:#0a0a14; --bg2:#14141f; --card:#ffffff; --line:#e1e3ea;
+    --txt:#1a1a22; --mut:#5b5b68; --amb:#6C67BD; --amb2:#6C67BD; --sky:#697B93; --pro:#b45309;
     color-scheme:light;
   }
   body.light .hero .glow{opacity:.5}
@@ -50,7 +51,7 @@
   .lang a{color:var(--mut);padding:.2em .45em;border-radius:6px} .lang a.on{color:var(--amb);background:rgba(226,162,59,.12)}
   .tgl{background:var(--bg2);border:1px solid var(--line);color:var(--txt);width:38px;height:38px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem}
   .tgl:hover{border-color:var(--amb)}
-  .btn{display:inline-block;background:var(--amb);color:#1a1206;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
+  .btn{display:inline-block;background:var(--amb);color:#0a0a14;font-weight:600;padding:.6em 1.05em;border-radius:10px;font-family:Sora}
   .btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
   @media(max-width:760px){nav .links a.sec{display:none}}
   @media(max-width:520px){nav .wrap{gap:8px;padding:8px 14px;height:auto;flex-wrap:wrap} nav .links{gap:8px;margin-left:0;width:100%;justify-content:space-between} nav .btn{padding:.45em .7em;font-size:.82rem} .tgl{width:34px;height:34px}}
@@ -84,7 +85,7 @@
   .step{display:grid;grid-template-columns:46px minmax(0,1fr);gap:16px;margin-bottom:26px}
   .step>div,.card{min-width:0}
   p code,li code,td code{overflow-wrap:anywhere}
-  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#1a1206;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
+  .step .b{width:46px;height:46px;border-radius:12px;background:var(--amb);color:#0a0a14;font-family:Sora;font-weight:800;font-size:1.25rem;display:flex;align-items:center;justify-content:center}
   .step h3{font-size:1.12rem;margin-bottom:.3em}
   .step p{color:var(--mut);margin:.2em 0 .7em}
   .ex{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -119,7 +120,7 @@
     <a class="sec" href="#roadmap">Roadmap</a>
     <span class="lang"><a href="../">PT</a><a class="on" href="./">EN</a><a href="../es/">ES</a></span>
     <button class="tgl" id="themeToggle" aria-label="Toggle theme" title="Toggle theme">🌙</button>
-    <a class="btn" href="https://github.com/linnoff88-dev/popguia" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://github.com/linnoff88-dev/arckhe-popguia" target="_blank" rel="noopener">GitHub</a>
   </div>
 </div></nav>
 
@@ -132,10 +133,10 @@
       <p class="lead">Quiz, recommendation and step-by-step sign-up instead of "leave your email". You ask Claude Code or Codex, and it installs and configures it on your site.</p>
       <div class="cta">
         <a class="btn" href="#guia">Start the guide</a>
-        <a class="btn ghost" href="https://github.com/linnoff88-dev/popguia" target="_blank" rel="noopener">View on GitHub</a>
+        <a class="btn ghost" href="https://github.com/linnoff88-dev/arckhe-popguia" target="_blank" rel="noopener">View on GitHub</a>
       </div>
     </div>
-    <figure><img src="../assets/banner-en.jpg" alt="popguia banner: popups that guide"></figure>
+    <figure><img src="../assets/../capa/capa.png" alt="popguia banner: popups that guide"></figure>
   </div>
 </header>
 
@@ -148,7 +149,7 @@
   <span class="chip">What it is</span>
   <h2>The Alia Popups idea, open and for any site</h2>
   <p class="sub">Alia showed that interactive journeys convert better than the discount popup, but it works only on Shopify and charges per visitor. popguia brings the same technique to any site, for free.</p>
-  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/banner-grade-en.jpg" alt="popguia features: quiz, triggers, A/B testing, bandit, MCP and LGPD/GDPR" loading="lazy" style="width:100%;display:block"></figure>
+  <figure style="margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px #000"><img src="../assets/../capa/capa.png" alt="popguia features: quiz, triggers, A/B testing, bandit, MCP and LGPD/GDPR" loading="lazy" style="width:100%;display:block"></figure>
   <div class="grid g3">
     <div class="card"><h3>🤖 Installed by the agent</h3><p>A CLI (<code>npx popguia init</code>), an MCP server and a skill teach your agent to detect the site, add the script and create the journeys.</p></div>
     <div class="card"><h3>📁 Everything in files</h3><p>Journeys, experiments and weights live as JSON inside your repository. You can review them in git, undo them and version them like code.</p></div>
@@ -199,7 +200,7 @@
   <div class="step"><div class="b">1</div><div>
     <h3>Read the research and the plan (available now)</h3>
     <p>Market, open source projects, AI-driven install, architecture, algorithms and compliance.</p>
-<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/popguia</span>
+<pre><span class="k">git clone</span> <span class="s">https://github.com/linnoff88-dev/arckhe-popguia</span>
 <span class="k">cd</span> popguia &amp;&amp; <span class="k">cat</span> PLANO.md</pre>
   </div></div>
 
@@ -207,7 +208,7 @@
     <h3>Ask the agent (planned)</h3>
     <p>A single prompt. The agent reads <code>setup.md</code>, adds the skill and the MCP and carries on by itself.</p>
 <pre><span class="c"># in Claude Code, inside your site folder</span>
-<span class="s">"Read https://linnoff88-dev.github.io/arckhe-/setup.md and install a 3-question
+<span class="s">"Read https://linnoff88-dev.github.io/arckhe-popguia/arckhe-/setup.md and install a 3-question
 quiz that recommends the right product to each visitor."</span></pre>
   </div></div>
 
@@ -262,7 +263,7 @@ quiz that recommends the right product to each visitor."</span></pre>
   <div class="wrap">
     <div class="pill">TypeScript</div><div class="pill">MCP</div><div class="pill">MIT</div>
     <p style="margin-top:18px">popguia · research and plan, code coming soon ·
-      <a href="https://github.com/linnoff88-dev/popguia">linnoff88-dev/popguia</a> ·
+      <a href="https://github.com/linnoff88-dev/arckhe-popguia">linnoff88-dev/popguia</a> ·
       <a href="https://ARCKHÉ AI">ARCKHÉ AI</a></p>
   </div>
 </footer>

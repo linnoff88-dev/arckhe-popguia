@@ -24,7 +24,7 @@
 **Pronto quando**:
 - `pnpm -r build && pnpm -r test` → `0 failed`.
 - `gh repo view linnoff88-dev/<nome> --json name,licenseInfo -q '.licenseInfo.key'` → `mit`.
-- `curl -s https://linnoff88-dev.github.io/arckhe-<nome>/llms.txt | head -1` → `# <nome>`.
+- `curl -s https://linnoff88-dev.github.io/arckhe-popguia/arckhe-<nome>/llms.txt | head -1` → `# <nome>`.
 
 **Riscos**: trocar o nome depois custa (pacotes npm, docs, skill) ⇒ decidir antes do primeiro `npm publish`.
 
@@ -46,7 +46,7 @@
 - `npx playwright test packages/widget/e2e` → passa: abre em `tempo=1s`, foco no título, Tab cicla, Esc fecha e devolve foco, `cls_widget == 0` (medido por `PerformanceObserver` no teste), reduced-motion sem animaçêo, botêo fechar ≥ 24×24, mobile nêo abre modal na entrada.
 - `npx popguia init --dry-run` em 4 fixtures (`next-app`, `astro`, `html`, `wordpress`) → diff só nos arquivos esperados; em working tree sujo → `recusado (use --force)`.
 - `curl -s -X POST https://<worker>/e -d @fixtures/batch.json` → `{"ok":true,"n":N}`; `curl https://<worker>/agg?site=demo&jornada=orientacao-cursos` → JSON com `impressoes, concluidas, cliques, fechou, holdout`.
-- `npx popguia doctor https://linnoff88-dev.github.io/arckhe-/exemplos/escola/` → todos os itens `✓` (script carregou, config acessível, dialog suportado, consentimento integrado).
+- `npx popguia doctor https://linnoff88-dev.github.io/arckhe-popguia/arckhe-/exemplos/escola/` → todos os itens `✓` (script carregou, config acessível, dialog suportado, consentimento integrado).
 - Os 3 demos no ar (§2.4).
 
 **Riscos**: peso do core estourar (mitigaçêo: etapas como módulos sob demanda); Safari/`localStorage` em modo privado (try/catch e modo efêmero); conflito com chats/widgets já existentes no site do usuário (`doctor` avisa; cooldown comum configurável).
@@ -119,7 +119,7 @@ Cada demo nasce a partir de uma pasta "antes" (`exemplos/<demo>/antes/`, sem pop
 
 ### 2.4 Pronto dos demos
 
-- `curl -s https://linnoff88-dev.github.io/arckhe-/exemplos/escola/arckhe-popguia/config.json | jq .jornadas[0].id` → `orientacao-cursos` (idem `loja`, `blog`).
+- `curl -s https://linnoff88-dev.github.io/arckhe-popguia/arckhe-/exemplos/escola/arckhe-popguia/config.json | jq .jornadas[0].id` → `orientacao-cursos` (idem `loja`, `blog`).
 - `npx popguia doctor <url-de-cada-demo>` → `✓` em todos os itens; Lighthouse mobile com e sem o widget: CLS igual.
 - `npx playwright test exemplos/` → jornadas completas nos 3 demos, desktop e mobile.
 
