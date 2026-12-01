@@ -1,8 +1,8 @@
 ï»¿# popguia
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="48" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="48" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
 
 
@@ -30,7 +30,7 @@ InspiraêÂ§êÂ£o: Alia Popups (jornadas interativas, zero-party, Prism A
 - **Smart triggering**: tempo, scroll, exit intent (desktop/mobile), inatividade, clique, adaptativo; caps de frequêÂªncia; cooldown global.
 - **PersonalizaêÂ§êÂ£o por contexto**: pêÂ¡gina, UTM, dispositivo, novo/recorrente, respostas anteriores (zero-party no `localStorage`).
 - **OtimizaêÂ§êÂ£o**: holdout permanente ê¢â â A/B (SRM, sequencial) ê¢â â Thompson por segmento ê¢â â contextual.
-- **InstalaêÂ§êÂ£o pela IA**: `npx popguia init`, MCP local (`npx -y @popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, prompt copiêÂ¡vel.
+- **InstalaêÂ§êÂ£o pela IA**: `npx popguia init`, MCP local (`npx -y @arckhe-popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, prompt copiêÂ¡vel.
 - **GeraêÂ§êÂ£o por IA sem custo nosso**: o MCP devolve brief + schema; o agente do cliente escreve; provedor opcional configurado pelo cliente (Ollama incluêÂ­do).
 - **Conformidade embutida**: `<dialog>` acessêÂ­vel, CLS 0, ê¢â°Â¤ 20 KB gz, modos de consentimento, sem dark patterns, sem roleta aleatêÂ³ria por padrêÂ£o.
 
@@ -63,6 +63,6 @@ MIT, grêÂ¡tis, sem SaaS: cada usuêÂ¡rio hospeda o prêÂ³prio colet
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>

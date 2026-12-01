@@ -29,7 +29,7 @@ Só pesquisa e planejamento. **Nêo há código de produto.** Leia nesta ordem a
 - **Peso** (gzip): loader ≤ 2 KB, loader+core (`popguia.js`) ≤ 15 KB, total típico com config ≤ 20 KB (`docs/04 §6`).
 - **Critérios de pronto** de cada fase sêo os `comando → saída esperada` do `PLANO.md`; nêo fechar fase "no olho".
 - **Nêo usar no ARCKHÉ AI** (decisêo do Nei, 10/10/2026): projeto grátis, MIT, sem SaaS, para outras pessoas instalarem. Validaçêo nos demos de `exemplos/` (`PLANO.md §2`).
-- Saída de artefatos temporários (fixtures geradas, relatórios de teste): `~/projetos/output/popguia/`.
+- Saída de artefatos temporários (fixtures geradas, relatórios de teste): `~/projetos/output/arckhe-popguia/`.
 
 ## Self-learning
 

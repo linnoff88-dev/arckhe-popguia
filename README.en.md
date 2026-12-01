@@ -24,7 +24,7 @@ Inspiration: Alia Popups (interactive journeys, zero-party, Prism AI). Differenc
 - **Smart triggering**: time, scroll, exit intent (desktop/mobile), inactivity, click, adaptive; frequency caps; global cooldown.
 - **Context-based personalization**: page, UTM, device, new/returning, previous answers (zero-party in `localStorage`).
 - **Optimization**: permanent holdout → A/B (SRM, sequential) → Thompson per segment → contextual.
-- **AI-driven install**: `npx popguia init`, local MCP (`npx -y @popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, copyable prompt.
+- **AI-driven install**: `npx popguia init`, local MCP (`npx -y @arckhe-popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, copyable prompt.
 - **AI generation at no cost to us**: the MCP returns brief + schema; the client's agent writes; optional provider configured by the client (Ollama included).
 - **Built-in compliance**: accessible `<dialog>`, CLS 0, ≤ 20 KB gz, consent modes, no dark patterns, no random roulette by default.
 

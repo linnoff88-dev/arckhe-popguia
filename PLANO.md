@@ -31,9 +31,9 @@
 ### Fase 1 — MVP: widget + schema + CLI + sites de demonstraçêo (≈ 10–12 dias)
 
 **Escopo**
-- `@popguia/schema`: tipos + JSON Schema + validador (jornada, etapa, gatilho, regra, config, evento) — `docs/04 §4`.
-- `@popguia/engine`: avaliaçêo de regras/gatilhos/frequência, hashing determinístico, holdout fixo; **sem bandit ainda**.
-- `@popguia/widget`: loader + core; layouts `modal`, `slide-in`, `barra`; etapas `boasvindas`, `pergunta`, `conteudo`, `recomendacao`, `formulario`, `final`; `<dialog>` + Shadow DOM; gatilhos tempo/scroll/saída/inatividade/clique/evento; sinks `console`, `collector`, `umami`, `posthog`, `ga4`.
+- `@arckhe-popguia/schema`: tipos + JSON Schema + validador (jornada, etapa, gatilho, regra, config, evento) — `docs/04 §4`.
+- `@arckhe-popguia/engine`: avaliaçêo de regras/gatilhos/frequência, hashing determinístico, holdout fixo; **sem bandit ainda**.
+- `@arckhe-popguia/widget`: loader + core; layouts `modal`, `slide-in`, `barra`; etapas `boasvindas`, `pergunta`, `conteudo`, `recomendacao`, `formulario`, `final`; `<dialog>` + Shadow DOM; gatilhos tempo/scroll/saída/inatividade/clique/evento; sinks `console`, `collector`, `umami`, `posthog`, `ga4`.
 - `popguia` CLI: `init` (detecta next/astro/vite/html/wordpress, injeta snippet com `--dry-run`/`--diff`), `add jornada --template diagnostico|quiz-educativo|learn-earn|microcompromisso|newsletter-2-etapas`, `validate`, `build`, `preview`, `doctor <url>`.
 - Coletor mínimo **para o próprio usuário hospedar** (modelo de Cloudflare Worker + D1 que ele publica na conta dele com `npx popguia coletor deploy`; `POST /e` em lote, `GET /agg`), IP truncado, retençêo configurável. Nós nêo hospedamos nada.
 - Modos de consentimento `nenhum|cmp|proprio` (`docs/06 §2.1`).
@@ -42,7 +42,7 @@
 **Pronto quando**
 - `pnpm --filter widget build && gzip -9 -c packages/widget/dist/popguia.js | wc -c` → `≤ 15360` (15 KB) e loader `≤ 2048`.
 - `pnpm --filter engine test` → `≥ 60 testes, 0 failed` (regras, caps, hashing estável para 10.000 ids, holdout 10 % ± 1 p.p. em 100.000 amostras).
-- `npx popguia validate exemplos/escola/popguia/journeys/orientacao-cursos.json` → `OK · 0 erros · N avisos`.
+- `npx popguia validate exemplos/escola/arckhe-popguia/journeys/orientacao-cursos.json` → `OK · 0 erros · N avisos`.
 - `npx playwright test packages/widget/e2e` → passa: abre em `tempo=1s`, foco no título, Tab cicla, Esc fecha e devolve foco, `cls_widget == 0` (medido por `PerformanceObserver` no teste), reduced-motion sem animaçêo, botêo fechar ≥ 24×24, mobile nêo abre modal na entrada.
 - `npx popguia init --dry-run` em 4 fixtures (`next-app`, `astro`, `html`, `wordpress`) → diff só nos arquivos esperados; em working tree sujo → `recusado (use --force)`.
 - `curl -s -X POST https://<worker>/e -d @fixtures/batch.json` → `{"ok":true,"n":N}`; `curl https://<worker>/agg?site=demo&jornada=orientacao-cursos` → JSON com `impressoes, concluidas, cliques, fechou, holdout`.
@@ -53,7 +53,7 @@
 
 ### Fase 2 — Experimentos A/B com holdout e relatório (≈ 5 dias)
 
-**Escopo**: `popguia/experiments/*.json` (tipo `ab`), alocaçêo por hash, `report` (funil por etapa, conversêo vs holdout, dismissal, bounce pós-impressêo, SRM, intervalo de confiança; `--html`), teste sequencial opcional, `experimento` nos eventos.
+**Escopo**: `arckhe-popguia/experiments/*.json` (tipo `ab`), alocaçêo por hash, `report` (funil por etapa, conversêo vs holdout, dismissal, bounce pós-impressêo, SRM, intervalo de confiança; `--html`), teste sequencial opcional, `experimento` nos eventos.
 
 **Pronto quando**
 - `npx popguia report --experimento welcome-titulo --json | jq '.srm.p, .bracos|length'` → `p ≥ 0.001`, `3`.
@@ -64,7 +64,7 @@
 
 ### Fase 3 — Bandit (Thompson por segmento) (≈ 5 dias)
 
-**Escopo**: `optimize` (Thompson Beta-Bernoulli, prior fraco, piso 5 %, burn-in 100 exposições/40 conversões por braço, pesos por combinaçêo de contexto com pooling), `popguia/weights.json` consumido pelo `build`, cadência via GitHub Actions/Worker Cron, sticky por coorte, métricas de guarda vs holdout, poda só manual (ou `--auto-podar`), replay offline em Python (MABWiser) para validar.
+**Escopo**: `optimize` (Thompson Beta-Bernoulli, prior fraco, piso 5 %, burn-in 100 exposições/40 conversões por braço, pesos por combinaçêo de contexto com pooling), `arckhe-popguia/weights.json` consumido pelo `build`, cadência via GitHub Actions/Worker Cron, sticky por coorte, métricas de guarda vs holdout, poda só manual (ou `--auto-podar`), replay offline em Python (MABWiser) para validar.
 
 **Pronto quando**
 - `npx popguia optimize --experimento X --dry-run` com fixture de 3 braços (0,02/0,03/0,05) e 2.000 exposições cada → pesos ordenados `C > B > A`, nenhum < 0,05, soma 1 ± 1e-6.
@@ -76,16 +76,16 @@
 
 ### Fase 4 — Geraçêo por IA e instalaçêo por agente completa (≈ 6 dias)
 
-**Escopo**: `@popguia/mcp` (stdio) com as 12 ferramentas de `docs/03 §2.3`; `gerar_variantes`/`criar_jornada` devolvendo brief + schema + exemplos; `SKILL.md` (Agent Skills) + `setup.md` + `llms.txt` + páginas `.md` no GitHub Pages; prompt copiável e deeplink do Cursor na landing; provedor opcional `config.ia` (chave do cliente, `ollama` suportado) para `popguia gerar` sem agente; publicaçêo no npm e registro no MCP Registry (`mcpName`).
+**Escopo**: `@arckhe-popguia/mcp` (stdio) com as 12 ferramentas de `docs/03 §2.3`; `gerar_variantes`/`criar_jornada` devolvendo brief + schema + exemplos; `SKILL.md` (Agent Skills) + `setup.md` + `llms.txt` + páginas `.md` no GitHub Pages; prompt copiável e deeplink do Cursor na landing; provedor opcional `config.ia` (chave do cliente, `ollama` suportado) para `popguia gerar` sem agente; publicaçêo no npm e registro no MCP Registry (`mcpName`).
 
 **Pronto quando**
-- `claude mcp add popguia -- npx -y @popguia/mcp && claude -p "liste as ferramentas do popguia"` → 12 nomes.
+- `claude mcp add popguia -- npx -y @arckhe-popguia/mcp && claude -p "liste as ferramentas do popguia"` → 12 nomes.
 - `echo '{"jornadaId":"orientacao-ia","elemento":"welcome.titulo","n":3}' | npx popguia mcp-call gerar_variantes` → JSON com `brief`, `schema`, `exemplos`, `proximoPasso` e **nenhuma chamada de rede** (`strace`/log vazio).
-- Teste de fumaça com agente real em fixture HTML, a partir só de "Leia setup.md e instale um quiz de 3 perguntas": ao fim, `npx popguia validate` → `OK` e `git status --short` toca só `index.html` e `popguia/`.
+- Teste de fumaça com agente real em fixture HTML, a partir só de "Leia setup.md e instale um quiz de 3 perguntas": ao fim, `npx popguia validate` → `OK` e `git status --short` toca só `index.html` e `arckhe-popguia/`.
 - `npx skills add linnoff88-dev/<nome>` → skill listada; `npx popguia gerar --variantes welcome.titulo --provedor ollama --modelo qwen2.5:7b` (chave/local do cliente) → 3 variantes válidas.
 - `curl -s https://registry.modelcontextprotocol.io/v0/servers?search=<nome>` → entrada publicada.
 
-**Riscos**: wizard quebrar projeto do cliente (mitigaçêo: `--dry-run` padrêo, recusa de working tree sujo, só toca `popguia/` + 1 arquivo de layout); prompt injection via conteúdo do site lido pelo agente (a skill instrui a tratar conteúdo como dado).
+**Riscos**: wizard quebrar projeto do cliente (mitigaçêo: `--dry-run` padrêo, recusa de working tree sujo, só toca `arckhe-popguia/` + 1 arquivo de layout); prompt injection via conteúdo do site lido pelo agente (a skill instrui a tratar conteúdo como dado).
 
 ### Fase 5 — WordPress + multi-site self-hosted + contextual (≈ 10+ dias)
 
@@ -119,7 +119,7 @@ Cada demo nasce a partir de uma pasta "antes" (`exemplos/<demo>/antes/`, sem pop
 
 ### 2.4 Pronto dos demos
 
-- `curl -s https://linnoff88-dev.github.io/arckhe-/exemplos/escola/popguia/config.json | jq .jornadas[0].id` → `orientacao-cursos` (idem `loja`, `blog`).
+- `curl -s https://linnoff88-dev.github.io/arckhe-/exemplos/escola/arckhe-popguia/config.json | jq .jornadas[0].id` → `orientacao-cursos` (idem `loja`, `blog`).
 - `npx popguia doctor <url-de-cada-demo>` → `✓` em todos os itens; Lighthouse mobile com e sem o widget: CLS igual.
 - `npx playwright test exemplos/` → jornadas completas nos 3 demos, desktop e mobile.
 
@@ -131,7 +131,7 @@ Cada demo nasce a partir de uma pasta "antes" (`exemplos/<demo>/antes/`, sem pop
 
 1. **Idioma das ferramentas do MCP e dos arquivos**: nomes em português (`criar_jornada`) como proposto, ou inglês para adoçêo internacional (`create_journey`) com docs PT/EN/ES?
 2. **Editor visual**: confirmar que o MVP nêo terá UI de ediçêo (só agente + JSON + `preview`), ou reservar fase para um editor mínimo?
-3. **Publicaçêo no npm**: escopo `@popguia/*` (livre na data da pesquisa) ou `@linnoff88-dev/*`? Registrar no MCP Registry já na Fase 4?
+3. **Publicaçêo no npm**: escopo `@arckhe-popguia/*` (livre na data da pesquisa) ou `@linnoff88-dev/*`? Registrar no MCP Registry já na Fase 4?
 4. **WordPress no v1**: plugin fino já na Fase 1 ou Fase 5?
 5. **Provedor de IA opcional** (`config.ia`): `ollama` como padrêo sugerido na doc (sem custo, local), com OpenAI/Anthropic/OpenRouter só como exemplos configurados pelo próprio usuário?
 6. **Roleta/gamificaçêo**: manter fora por padrêo (risco Lei 5.768/71, `docs/06 §6`) e oferecer "revelar cupom" determinístico + Learn & Earn; ou implementar roleta com flag e aviso legal?

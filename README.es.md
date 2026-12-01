@@ -24,7 +24,7 @@ Inspiración: Alia Popups (recorridos interactivos, zero-party, Prism AI). Difer
 - **Smart triggering**: tiempo, scroll, exit intent (desktop/móvil), inactividad, clic, adaptativo; caps de frecuencia; cooldown global.
 - **Personalización por contexto**: página, UTM, dispositivo, nuevo/recurrente, respuestas anteriores (zero-party en `localStorage`).
 - **Optimización**: holdout permanente → A/B (SRM, secuencial) → Thompson por segmento → contextual.
-- **Instalación por IA**: `npx popguia init`, MCP local (`npx -y @popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, prompt copiable.
+- **Instalación por IA**: `npx popguia init`, MCP local (`npx -y @arckhe-popguia/mcp`), `SKILL.md`, `setup.md`, `llms.txt`, prompt copiable.
 - **Generación por IA sin costo nuestro**: el MCP devuelve brief + schema; el agente del cliente escribe; proveedor opcional configurado por el cliente (Ollama incluido).
 - **Cumplimiento integrado**: `<dialog>` accesible, CLS 0, ≤ 20 KB gz, modos de consentimiento, sin dark patterns, sin ruleta aleatoria por defecto.
 

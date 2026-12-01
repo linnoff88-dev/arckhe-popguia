@@ -10,13 +10,13 @@ Um **widget leve** que lê uma **configuraçêo estática** gerada a partir de *
 
 | # | Componente | Pacote (monorepo pnpm) | Onde roda | Responsabilidade |
 |---|---|---|---|---|
-| 1 | **Widget** | `@popguia/widget` → `popguia.js` | navegador do visitante | loader + core: carrega config, avalia gatilhos/audiência/frequência, aloca variante, renderiza jornada em `<dialog>` + Shadow DOM, emite eventos |
-| 2 | **Schema** | `@popguia/schema` | todo lugar | JSON Schema + tipos TS de Jornada, Etapa, Variante, Experimento, Evento, Config; validador (zod ou ajv) |
-| 3 | **Engine** | `@popguia/engine` | navegador **e** Node | puro TS sem DOM: avaliaçêo de regras, hashing determinístico de alocaçêo, Thompson sampling, cálculo de SRM/posteriores; o mesmo código roda no widget (decisêo) e no CLI (otimizaçêo) |
+| 1 | **Widget** | `@arckhe-popguia/widget` → `popguia.js` | navegador do visitante | loader + core: carrega config, avalia gatilhos/audiência/frequência, aloca variante, renderiza jornada em `<dialog>` + Shadow DOM, emite eventos |
+| 2 | **Schema** | `@arckhe-popguia/schema` | todo lugar | JSON Schema + tipos TS de Jornada, Etapa, Variante, Experimento, Evento, Config; validador (zod ou ajv) |
+| 3 | **Engine** | `@arckhe-popguia/engine` | navegador **e** Node | puro TS sem DOM: avaliaçêo de regras, hashing determinístico de alocaçêo, Thompson sampling, cálculo de SRM/posteriores; o mesmo código roda no widget (decisêo) e no CLI (otimizaçêo) |
 | 4 | **CLI** | `popguia` | máquina do dev / CI | `init`, `add`, `validate`, `build` (gera `config.json`), `preview`, `doctor`, `report`, `optimize`, `gerar`, `mcp` |
-| 5 | **MCP** | `@popguia/mcp` (ou `popguia mcp`) | local, stdio | casca sobre o CLI com as ferramentas de `03 §2.3` |
-| 6 | **Skill + docs** | `skills/popguia/SKILL.md`, `docs/` (GitHub Pages) | contexto do agente | `setup.md`, `llms.txt`, páginas `.md`, templates de jornada |
-| 7 | **Coletor** | `@popguia/collector` | Cloudflare Worker + D1 (ou Supabase/Postgres; ou adaptador externo) | recebe eventos (POST batch, `sendBeacon`), grava, agrega; endpoint de leitura para `report/optimize` |
+| 5 | **MCP** | `@arckhe-popguia/mcp` (ou `popguia mcp`) | local, stdio | casca sobre o CLI com as ferramentas de `03 §2.3` |
+| 6 | **Skill + docs** | `skills/arckhe-popguia/SKILL.md`, `docs/` (GitHub Pages) | contexto do agente | `setup.md`, `llms.txt`, páginas `.md`, templates de jornada |
+| 7 | **Coletor** | `@arckhe-popguia/collector` | Cloudflare Worker + D1 (ou Supabase/Postgres; ou adaptador externo) | recebe eventos (POST batch, `sendBeacon`), grava, agrega; endpoint de leitura para `report/optimize` |
 | 8 | **Adaptadores de sink** | dentro do widget (tree-shaken) | navegador | `collector`, `posthog`, `umami`, `ga4`, `console`, `custom(fn)` |
 | 9 | **Plugin WordPress** | `popguia-wp` (GPL) | PHP | enfileira o script, serve `config.json`, tela mínima de colar JSON |
 | 10 | **Painel** (fase SaaS) | `apps/painel` | web | leitura de métricas de vários sites; **nêo** é editor visual no MVP — o relatório vem do CLI (`report --html`) |
@@ -28,19 +28,19 @@ Um **widget leve** que lê uma **configuraçêo estática** gerada a partir de *
 ```mermaid
 flowchart LR
   subgraph Cliente["Repo do cliente"]
-    J[popguia/journeys/*.json]
-    E[popguia/experiments/*.json]
-    W[popguia/weights.json]
+    J[arckhe-popguia/journeys/*.json]
+    E[arckhe-popguia/experiments/*.json]
+    W[arckhe-popguia/weights.json]
     C[popguia.config.json]
   end
   subgraph Agente["Agente do cliente (Claude Code / Codex / Cursor)"]
     S[SKILL.md + setup.md]
-    M[MCP local: npx @popguia/mcp]
+    M[MCP local: npx @arckhe-popguia/mcp]
   end
   CLI[popguia CLI]
   subgraph Site["Site publicado"]
-    CFG["/popguia/config.json"]
-    JS["/popguia/popguia.js"]
+    CFG["/arckhe-popguia/config.json"]
+    JS["/arckhe-popguia/popguia.js"]
   end
   subgraph Nav["Navegador do visitante"]
     L["Loader 2 KB"] --> CORE["Core: regras + alocaçêo + render"]
@@ -64,7 +64,7 @@ Fluxo de dados: **arquivos → build → config estático → decisêo local →
 
 ## 4. Modelo de dados
 
-### 4.1 Entidades (resumo; o schema completo vai em `@popguia/schema`)
+### 4.1 Entidades (resumo; o schema completo vai em `@arckhe-popguia/schema`)
 
 ```ts
 type Config = {

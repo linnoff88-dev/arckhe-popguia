@@ -38,7 +38,7 @@
 
 ### 2.1 Princípio
 
-**O estado vive no repo do cliente.** Jornadas, experimentos e configuraçêo sêo arquivos JSON versionados em `popguia/` dentro do projeto do cliente; o build publica `popguia/config.json` estático junto com o site. Resultado: funciona com **zero backend nosso** (só o coletor de eventos, que pode ser do cliente), o agente edita arquivos como edita qualquer código, e `git diff` é a trilha de auditoria.
+**O estado vive no repo do cliente.** Jornadas, experimentos e configuraçêo sêo arquivos JSON versionados em `arckhe-popguia/` dentro do projeto do cliente; o build publica `arckhe-popguia/config.json` estático junto com o site. Resultado: funciona com **zero backend nosso** (só o coletor de eventos, que pode ser do cliente), o agente edita arquivos como edita qualquer código, e `git diff` é a trilha de auditoria.
 
 ### 2.2 O que o agente do cliente recebe (camadas)
 
@@ -47,7 +47,7 @@
 | **A. Playbook** | `https://<docs>/setup.md` (prompt-playbook, estilo Resend/Vercel) + `llms.txt` + todas as páginas em `.md` | Usuário cola "Leia https://…/setup.md e instale no meu site"; ou botêo "Copiar prompt" no site |
 | **B. Skill** | `SKILL.md` (Agent Skills) com gatilhos "popup, jornada, quiz, lead, onboarding de visitante"; ensina a gerar jornadas a partir do conteúdo do site | `npx skills add linnoff88-dev/popguia` · `claude plugin install …` (Claude Code) · Codex lê `AGENTS.md`/skills · Cursor rules |
 | **C. CLI** | `npx popguia@latest init` · `add jornada <template>` · `validate` · `preview` · `doctor` · `report` · `optimize` | O agente roda; tudo com `--dry-run` e `--diff` |
-| **D. MCP local** | `npx -y @popguia/mcp` (stdio; sem conta, sem chave) — mesmo código do CLI, exposto como ferramentas | `.mcp.json` no projeto / `claude mcp add popguia -- npx -y @popguia/mcp` / deeplink Cursor / `codex mcp add` |
+| **D. MCP local** | `npx -y @arckhe-popguia/mcp` (stdio; sem conta, sem chave) — mesmo código do CLI, exposto como ferramentas | `.mcp.json` no projeto / `claude mcp add popguia -- npx -y @arckhe-popguia/mcp` / deeplink Cursor / `codex mcp add` |
 | **E. MCP remoto (fase SaaS)** | `https://mcp.<dominio>/mcp` com OAuth, para métricas agregadas de vários sites | Só quando houver coletor hospedado |
 
 ### 2.3 Ferramentas do MCP (poucas, nomes em português, verbos claros)
@@ -56,18 +56,18 @@
 |---|---|---|---|
 | `detectar_site` | caminho do projeto | `{framework: next\|astro\|vite\|html\|wordpress\|desconhecido, pontoDeInjecao, buildCmd, publicDir, conteudo: [urls/sitemap/llms.txt encontrados]}` | lê `package.json`, `next.config.*`, `wp-config.php`, `index.html`, `sitemap.xml`, `llms.txt` |
 | `instalar_snippet` | `{framework, modo: script\|npm, dryRun}` | diff dos arquivos tocados | Next.js: `<Script strategy="lazyOnload">` em `app/layout.tsx`; HTML: tag `defer` antes de `</body>`; WP: plugin ou `wp_footer`; Astro/Vite: componente |
-| `listar_jornadas` | — | jornadas em `popguia/journeys/*.json` com status | |
+| `listar_jornadas` | — | jornadas em `arckhe-popguia/journeys/*.json` com status | |
 | `criar_jornada` | JSON da jornada (ou `template` + parâmetros) | arquivo gravado + resultado do `validar_jornada` | templates: `diagnostico`, `quiz-educativo`, `learn-earn`, `microcompromisso`, `newsletter-2-etapas` |
 | `validar_jornada` | id ou JSON | erros de schema, de acessibilidade (textos de botêo, contraste), de conformidade (consentimento, frequência) | mesmo validador do CLI |
 | `gerar_variantes` | `{jornadaId, elemento, n, objetivo, contexto}` | **brief + JSON Schema + exemplos** (nêo gera texto) | ver 2.4 |
 | `salvar_variante` | `{jornadaId, elemento, variantes[]}` | grava + valida + cria/atualiza experimento | |
-| `criar_experimento` | `{jornadaId, tipo: ab\|bandit, holdout, metrica, contexto[]}` | arquivo `popguia/experiments/<id>.json` | |
+| `criar_experimento` | `{jornadaId, tipo: ab\|bandit, holdout, metrica, contexto[]}` | arquivo `arckhe-popguia/experiments/<id>.json` | |
 | `preview_jornada` | id, viewport | HTML estático renderizado (e PNG quando houver Playwright) | para o agente "ver" o popup |
 | `ler_metricas` | `{jornadaId?, periodo}` | impressões, conclusêo por etapa, conversêo, dismissal, bounce pós-popup, SRM, posterior por braço | lê o coletor configurado |
-| `otimizar` | `{experimentoId}` | novos pesos (Thompson) gravados em `popguia/weights.json` + resumo | roda a cadência do bandit |
+| `otimizar` | `{experimentoId}` | novos pesos (Thompson) gravados em `arckhe-popguia/weights.json` + resumo | roda a cadência do bandit |
 | `doctor` | URL do site publicado | checklist: script carregou? config acessível? `<dialog>` suportado? CLS do widget = 0? consentimento integrado? | auto-verificaçêo |
 
-Regras das ferramentas: todas idempotentes; nada escreve fora de `popguia/` e do ponto de injeçêo; `instalar_snippet` recusa working tree sujo sem `--force` (padrêo Sentry); nenhuma lê `.env` (padrêo Clerk).
+Regras das ferramentas: todas idempotentes; nada escreve fora de `arckhe-popguia/` e do ponto de injeçêo; `instalar_snippet` recusa working tree sujo sem `--force` (padrêo Sentry); nenhuma lê `.env` (padrêo Clerk).
 
 ### 2.4 Geraçêo por IA sem custo para nós (o truque central)
 
@@ -99,9 +99,9 @@ detectar:
   senêo                             → pergunta ao agente (que pergunta ao usuário)
 
 injetar:
-  next   → app/layout.tsx: <Script src="/popguia/popguia.js" strategy="lazyOnload" data-config="/popguia/config.json" />
-           + copia widget para public/popguia/ (ou usa CDN opcional) + script "popguia build" no package.json (gera config.json a partir de popguia/)
-  html   → <script defer src="/popguia/popguia.js" data-config="/popguia/config.json"></script> antes de </body>
+  next   → app/layout.tsx: <Script src="/arckhe-popguia/popguia.js" strategy="lazyOnload" data-config="/arckhe-popguia/config.json" />
+           + copia widget para public/arckhe-popguia/ (ou usa CDN opcional) + script "popguia build" no package.json (gera config.json a partir de arckhe-popguia/)
+  html   → <script defer src="/arckhe-popguia/popguia.js" data-config="/arckhe-popguia/config.json"></script> antes de </body>
   wp     → plugin popguia-wp (GPL) que enfileira o script em wp_footer e serve config via REST/arquivo
   astro/vite → componente/tag no layout base
 ```
@@ -112,7 +112,7 @@ O widget carrega o `config.json` depois do `load` (idle), avalia regras localmen
 
 ```
 Usuário: "Instala o popguia no meu site e cria um quiz de 3 perguntas que recomende o produto certo. Leia https://<docs>/setup.md"
-Agente:  lê setup.md → npx skills add linnoff88-dev/popguia → claude mcp add popguia -- npx -y @popguia/mcp
+Agente:  lê setup.md → npx skills add linnoff88-dev/popguia → claude mcp add popguia -- npx -y @arckhe-popguia/mcp
          detectar_site → {framework: html, publicDir: ".", conteudo: ["sitemap.xml", "produtos/*.html"]}
          instalar_snippet --dry-run → mostra diff → usuário aprova → aplica
          lê os produtos do site → criar_jornada(template: diagnostico, perguntas: [...], recomendacoes: {...})
@@ -129,7 +129,7 @@ Agente:  lê setup.md → npx skills add linnoff88-dev/popguia → claude mcp ad
 Nei:    "codex: instala o popguia no portal com um agente de orientaçêo que pergunta o que a pessoa quer aprender e manda para o curso certo"
 Codex:  lê AGENTS.md do portal + SKILL.md do popguia
         detectar_site → next (app router), conteudo: src/data/courses.data.json (320 cursos com tags), src/app/llms.txt
-        instalar_snippet → app/layout.tsx + public/popguia/ + "postbuild": "popguia build"
+        instalar_snippet → app/layout.tsx + public/arckhe-popguia/ + "postbuild": "popguia build"
         criar_jornada(id: orientacao-cursos) com 3 perguntas → tags → top-3 cursos por pontuaçêo (ver PLANO.md §2, demo escola)
         gerar_variantes(elemento: welcome.titulo, n: 3, contexto: utm_source) → Codex escreve 3 títulos → salvar_variante
         criar_experimento(tipo: ab, holdout: 0.1, metrica: clique_curso)
