@@ -1,6 +1,6 @@
 # popguia
 
-[![popguia](guia/assets/capa/capa.png)](https://linnoff88-dev.github.io/arckhe-popguia/guia/es/)
+[![popguia](https://linnoff88-dev.github.io/arckhe-popguia/guia/)](https://linnoff88-dev.github.io/arckhe-popguia/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
